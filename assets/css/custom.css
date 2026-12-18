@@ -1,0 +1,107 @@
+/* Own By Chloe Ltd: small additions to Tailwind */
+
+html {
+  scroll-behavior: smooth;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 100;
+  padding: 0.75rem 1.25rem;
+  border-radius: 9999px;
+  background: #2B1F24;
+  color: #FBF6F3;
+  font-weight: 500;
+  transition: top 0.2s ease;
+}
+
+.skip-link:focus {
+  top: 1rem;
+  outline: 3px solid #C9A46A;
+  outline-offset: 2px;
+}
+
+:focus-visible {
+  outline: 3px solid #8E4B5E;
+  outline-offset: 3px;
+}
+
+.on-dark :focus-visible,
+.on-dark:focus-visible {
+  outline-color: #C9A46A;
+}
+
+/* Soft decorative background for the hero */
+.hero-bg {
+  background:
+    radial-gradient(40rem 28rem at 85% 10%, rgba(201, 164, 106, 0.22), transparent 60%),
+    radial-gradient(36rem 30rem at 5% 90%, rgba(142, 75, 94, 0.14), transparent 60%),
+    linear-gradient(180deg, #FBF6F3 0%, #F4EAE6 100%);
+}
+
+/* Modals */
+dialog.legal-modal {
+  width: min(100% - 2rem, 46rem);
+  max-height: min(88vh, 60rem);
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 1.25rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+dialog.legal-modal::backdrop {
+  background: rgba(43, 31, 36, 0.6);
+  backdrop-filter: blur(2px);
+}
+
+body.modal-open {
+  overflow: hidden;
+}
+
+.legal-modal h3 {
+  margin-top: 1.5rem;
+  margin-bottom: 0.4rem;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: #2B1F24;
+}
+
+.legal-modal p,
+.legal-modal li {
+  line-height: 1.7;
+}
+
+.legal-modal p + p {
+  margin-top: 0.6rem;
+}
+
+.legal-modal ul {
+  margin-top: 0.4rem;
+  padding-left: 1.25rem;
+  list-style: disc;
+}
+
+.legal-modal a {
+  color: #8E4B5E;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
